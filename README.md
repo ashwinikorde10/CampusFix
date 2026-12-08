@@ -1,76 +1,166 @@
 # CampusFix – Smart Campus Issue Management System
 
-CampusFix is a web app for college students to report campus problems (broken fans, damaged benches, projector failures, Wi-Fi issues, water leakage, cleanliness problems) without having to know which department to contact.
+CampusFix is a web-based application that helps college students report campus problems without needing to know which department is responsible for resolving them.
+
+Students can report issues such as broken fans, damaged benches, projector failures, Wi-Fi problems, water leakage, and cleanliness concerns.
 
 A built-in **rule-based decision engine** analyzes each report and automatically:
 
-- Assigns the correct **department** (Electrical, Plumbing, IT/Network, Housekeeping, Safety, etc.)
-- Detects the **priority** (Low, Medium, High, or Emergency) based on urgency, category risk, and safety keywords found in the description
-- **Explains why** that priority was selected
-- Recommends a **next action** for the department
+- Assigns the responsible department (Electrical, Plumbing, IT/Network, Housekeeping, Safety, etc.).
+- Detects priority (Low, Medium, High, or Emergency).
+- Explains why a particular priority was selected.
+- Recommends the next action for the responsible department.
 
-Built with plain HTML, CSS, and vanilla JavaScript. All data persists in the browser's LocalStorage — no backend, no external APIs, no fake AI.
+CampusFix uses a rule-based decision engine, not an external AI API or machine-learning model.
 
 ## Modules
 
 | Module | What it does |
 |---|---|
-| **Dashboard** | Live counters for total, pending, resolved, and high-priority reports, plus a recent-reports table. Updates automatically after every change. |
-| **Report Issue** | Validated form: student name, issue title, category, description, building, room/area, urgency. After submitting, the decision-engine panel shows the assigned department, priority, reasoning, and recommended action. |
-| **Track Issue** | Students enter their unique Issue ID (e.g. `CF-2025-001`) to see status on a progress tracker (Submitted → In Progress → Resolved) plus full report details. |
-| **Admin** | Lists every report with status filters (All / Pending / In Progress / Resolved). Status dropdowns update reports instantly. |
-| **Analytics** | CSS bar charts for issues by category, most affected buildings, priority breakdown, and status breakdown. |
+| **Dashboard** | Displays campus issue statistics and recent reports. |
+| **Report Issue** | Allows students to submit campus problems with relevant details. |
+| **Track Issue** | Helps students check the status of reported issues. |
+| **Admin** | Allows administrators to view reports and update their statuses. |
+| **Analytics** | Displays summaries and statistics about reported issues. |
+
+## How the Decision Engine Works
+
+1. A student submits an issue.
+2. The decision engine analyzes the issue category, urgency, and description.
+3. The system suggests the responsible department.
+4. It assigns a priority level.
+5. It explains the reason for the priority.
+6. It recommends an action for handling the issue.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Building the user interface |
+| TypeScript | Application logic and type safety |
+| Vite | Development server and build tool |
+| CSS / Tailwind CSS | Styling and responsive design |
+| LocalStorage | Saving data in the browser |
 
 ## How to Run
 
-**Option 1 – just open the file.**
-Double-click `index.html`. The app works directly from the file system because everything is client-side.
+### Prerequisites
 
-**Option 2 – run a local server (recommended).**
+- Node.js
+- npm
+- Git
 
-```bash
-# If you have Node.js, use the included Vite setup:
-npm install
-npm run dev        # starts a dev server, usually http://localhost:5173
+### Installation
 
-# Or with Python 3:
-python3 -m http.server 8080
-# then open http://localhost:8080
-```
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ashwinikorde10/CampusFix.git
+   ```
+
+2. Open the project directory:
+
+   ```bash
+   cd CampusFix
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in the terminal.
 
 ## How to Test
 
-1. **Dashboard loads with sample data** — on first visit, 8 realistic demo reports are seeded automatically. Verify the four stat cards and the recent-reports table.
-2. **Validation** — open *Report Issue* and submit the empty form. Each field shows a specific error message. Try a 1-character name or a 3-character description.
-3. **Decision engine** — submit a report with description containing "sparks" or "smoke" and confirm the priority becomes **Emergency** with an explanation. Then submit a Low-urgency "Broken bench" report and confirm it stays **Low**.
-4. **Issue ID** — after submitting, note the generated ID (e.g. `CF-2025-009`), open *Track Issue*, and look it up. Try a made-up ID to see the error message.
-5. **Admin updates** — change a report's status dropdown and confirm the badges, dashboard counters, and analytics update immediately.
-6. **Filters** — on the Admin view, click each status filter and verify the table narrows correctly.
-7. **Persistence** — refresh the page; all changes survive. Submit a report, close the browser, reopen — it is still there.
-8. **Reset demo data** — click the button on the Dashboard to restore the original 8 sample reports.
-9. **Responsive** — resize below 760px: the nav collapses into a hamburger menu, stat cards stack, and tables scroll horizontally.
+1. **Dashboard:** Check the issue statistics and recent reports.
+2. **Report Issue:** Submit a new campus issue.
+3. **Decision Engine:** Check the automatically suggested department, priority, explanation, and recommended action.
+4. **Track Issue:** Use an issue ID to check the report status.
+5. **Admin:** Update the status of a reported issue.
+6. **Analytics:** Check the issue statistics and summaries.
+7. **Persistence:** Refresh the browser and check whether saved reports remain available.
+
+## How to Build
+
+To create a production build, run:
+
+```bash
+npm run build
+```
+
+Vite generates the production files in the `dist` folder.
 
 ## How to Deploy
 
-The app is three static files (`index.html`, `style.css`, `script.js`), so any static host works:
+CampusFix can be deployed using a static hosting platform such as:
 
-- **Netlify** — drag and drop the project folder at app.netlify.com, or run `npm run build` and deploy the `dist/` folder.
-- **Vercel** — `npx vercel` from the project root (framework preset: "Other").
-- **GitHub Pages** — push the files to a repository, then enable Pages from the repo settings.
-
-No environment variables or server configuration are needed.
+- **Netlify:** Deploy the generated `dist` folder.
+- **Vercel:** Connect the GitHub repository and configure the build command as `npm run build` and output directory as `dist`.
+- **GitHub Pages:** Configure a deployment workflow for the Vite application.
 
 ## Project Structure
 
+```text
+CampusFix/
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── src/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── index.css
+│   ├── decisionEngine.ts
+│   ├── demoData.ts
+│   └── components/
+│       ├── AdminView.tsx
+│       ├── AnalyticsView.tsx
+│       ├── DashboardView.tsx
+│       ├── ReportView.tsx
+│       ├── TrackView.tsx
+│       └── ui.tsx
+│
+└── README.md
 ```
-index.html   # all five views (dashboard, report, track, admin, analytics)
-style.css    # design tokens, layout, components, responsive breakpoints
-script.js    # storage layer, decision engine, validation, rendering, events
-README.md
-```
+
+## Current Limitations
+
+- Data is stored in browser LocalStorage.
+- Data is not automatically shared between different devices or browsers.
+- The current version does not include centralized database storage.
+- The decision engine uses predefined rules rather than an external AI model.
+
+## Future Scope
+
+- Student and administrator authentication.
+- Centralized database integration.
+- Real-time notifications.
+- Image uploads for reported issues.
+- Advanced analytics and reporting.
+- AI-powered issue classification in a future version.
 
 ## Notes for Judges
 
-- The decision engine is **deterministic rule-based JavaScript**, not an AI API. Every decision is explainable and shown to the user.
-- All user text is HTML-escaped before rendering to prevent script injection.
-- Data survives reloads via LocalStorage; corrupted or unexpected stored data is handled gracefully (falls back to an empty list).
+- The decision engine is deterministic and rule-based.
+- Decisions are explainable, with reasons displayed to users.
+- LocalStorage provides browser-based data persistence.
+- The application is designed to make campus issue reporting more organized and transparent.
+
+## Project Information
+
+**Project Name:** CampusFix  
+**Category:** Smart Campus  
+**Project Type:** Web Application  
+**GitHub Repository:** https://github.com/ashwinikorde10/CampusFix
+
+---
+
+*CampusFix – Making campus problem reporting smarter, simpler, and more organized.*
